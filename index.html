@@ -507,6 +507,77 @@
       font-weight: 500;
     }
     .modal-footer a:hover { text-decoration: underline; }
+
+    /* ── Holiday Notice (juleferie) ── */
+    .holiday-notice {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: var(--white);
+      padding: 38px 24px 40px;
+      text-align: center;
+    }
+    .holiday-icon { font-size: 30px; margin-bottom: 8px; line-height: 1; }
+    .holiday-title {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .holiday-title-cn {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 15px; font-weight: 300;
+      letter-spacing: 4px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+    .holiday-dates {
+      display: inline-block;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 14px;
+      padding: 16px 28px;
+      margin: 0 auto 20px;
+      font-size: 14px;
+      line-height: 2;
+    }
+    .holiday-dates .row { white-space: nowrap; }
+    .holiday-dates strong { font-weight: 700; }
+    .holiday-text {
+      font-size: 15px; font-weight: 300;
+      line-height: 1.8;
+      max-width: 640px;
+      margin: 0 auto 4px;
+      opacity: 0.96;
+    }
+    .holiday-text-cn {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 14px; font-weight: 300;
+      line-height: 1.9;
+      max-width: 640px;
+      margin: 0 auto 24px;
+      opacity: 0.9;
+    }
+    .holiday-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .holiday-btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--accent-dark);
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .holiday-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .holiday-btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .holiday-btn-outline:hover { background: rgba(255,255,255,0.14); box-shadow: none; }
+    @media (max-width: 600px) {
+      .holiday-dates { padding: 14px 16px; font-size: 13px; }
+      .holiday-dates .row { white-space: normal; }
+    }
   </style>
 </head>
 <body>
@@ -542,6 +613,23 @@
     </div>
   </div>
   <div class="scroll-line"></div>
+</section>
+
+<!-- Holiday Notice: 圣诞/新年营业安排（12月—1月1日自动显示，其余时间隐藏） -->
+<section class="holiday-notice" id="holiday-notice">
+  <div class="holiday-icon">🎊</div>
+  <h2 class="holiday-title">Ferieåbningstider · Jule &amp; Nytår</h2>
+  <p class="holiday-title-cn">圣 诞 与 新 年 营 业 通 知</p>
+  <div class="holiday-dates">
+    <div class="row">🇩🇰 <strong>Lukket:</strong> 24. og 25. december &nbsp;·&nbsp; <strong>Åbent som normalt:</strong> 31. december og 1. januar</div>
+    <div class="row">🇨🇳 <strong>休息:</strong> 12月24日、25日 &nbsp;·&nbsp; <strong>正常营业:</strong> 12月31日、1月1日</div>
+  </div>
+  <p class="holiday-text">Planlægger du at spise ude i julen? Vi glæder os til at byde dig velkommen — book bord eller bestil take away i god tid.</p>
+  <p class="holiday-text-cn">假期想来用餐？欢迎提前订桌或订餐，我们期待为您服务！</p>
+  <div class="holiday-actions">
+    <a href="https://order.harbinkitchen.dk/book-bord.html" class="holiday-btn">📅 Book Bord · 订桌</a>
+    <a href="https://order.harbinkitchen.dk/?type=takeaway" class="holiday-btn holiday-btn-outline">🥡 Bestil Take Away · 订餐</a>
+  </div>
 </section>
 
 <!-- Welcome -->
@@ -760,6 +848,20 @@
   }
   updateOpeningStatus();
   setInterval(updateOpeningStatus, 60 * 1000);
+
+  // ═══════════════════════════════════════
+  // 节日通知显示窗口：12月1日 — 次年1月1日
+  // 其余月份自动隐藏，明年12月自动恢复，无需手动撤换
+  // ═══════════════════════════════════════
+  (function () {
+    const notice = document.getElementById('holiday-notice');
+    if (!notice) return;
+    const d = new Date();
+    const month = d.getMonth() + 1; // 1-12
+    const day = d.getDate();
+    const inWindow = (month === 12) || (month === 1 && day === 1);
+    if (!inWindow) notice.style.display = 'none';
+  })();
 
   // Hero bg zoom-in animation
   window.addEventListener('load', () => {
