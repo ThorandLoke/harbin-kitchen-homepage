@@ -134,6 +134,7 @@
     .hero-fadein:nth-child(3) { animation-delay: 0.3s; }
     .hero-fadein:nth-child(4) { animation-delay: 0.45s; }
     .hero-fadein:nth-child(5) { animation-delay: 0.6s; }
+    .hero-fadein:nth-child(6) { animation-delay: 0.75s; }
     @keyframes fadeUp {
       to { opacity: 1; transform: translateY(0); }
     }
@@ -161,7 +162,7 @@
     .hero-desc {
       font-size: 16px; font-weight: 300;
       color: rgba(255,255,255,0.7);
-      max-width: 480px; margin: 0 auto 40px;
+      max-width: 480px; margin: 0 auto 20px;
     }
     .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn-white {
@@ -508,75 +509,52 @@
     }
     .modal-footer a:hover { text-decoration: underline; }
 
-    /* ── Holiday Notice (juleferie) ── */
-    .holiday-notice {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-      color: var(--white);
-      padding: 38px 24px 40px;
-      text-align: center;
-    }
-    .holiday-icon { font-size: 30px; margin-bottom: 8px; line-height: 1; }
-    .holiday-title {
-      font-size: clamp(20px, 3vw, 28px);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-    .holiday-title-cn {
-      font-family: 'Noto Sans SC', sans-serif;
-      font-size: 15px; font-weight: 300;
-      letter-spacing: 4px;
-      opacity: 0.9;
-      margin-bottom: 20px;
-    }
-    .holiday-dates {
-      display: inline-block;
-      background: rgba(255,255,255,0.13);
-      border: 1px solid rgba(255,255,255,0.28);
+    /* ── Holiday Notice in Hero (juleferie, first screen) ── */
+    .hero-holiday {
+      background: linear-gradient(135deg, rgba(201,76,56,0.96) 0%, rgba(166,61,44,0.96) 100%);
+      border: 1px solid rgba(255,255,255,0.35);
       border-radius: 14px;
-      padding: 16px 28px;
-      margin: 0 auto 20px;
-      font-size: 14px;
-      line-height: 2;
-    }
-    .holiday-dates .row { white-space: nowrap; }
-    .holiday-dates strong { font-weight: 700; }
-    .holiday-text {
-      font-size: 15px; font-weight: 300;
-      line-height: 1.8;
-      max-width: 640px;
-      margin: 0 auto 4px;
-      opacity: 0.96;
-    }
-    .holiday-text-cn {
-      font-family: 'Noto Sans SC', sans-serif;
-      font-size: 14px; font-weight: 300;
-      line-height: 1.9;
-      max-width: 640px;
-      margin: 0 auto 24px;
-      opacity: 0.9;
-    }
-    .holiday-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .holiday-btn {
-      display: inline-block;
-      background: var(--white);
-      color: var(--accent-dark);
-      padding: 13px 30px;
-      border-radius: 100px;
-      font-size: 14px; font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-    .holiday-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
-    .holiday-btn-outline {
-      background: transparent;
+      padding: 12px 20px 13px;
+      margin: 0 auto 22px;
+      max-width: 680px;
       color: var(--white);
-      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+      backdrop-filter: blur(6px);
     }
-    .holiday-btn-outline:hover { background: rgba(255,255,255,0.14); box-shadow: none; }
+    .hero-holiday-title {
+      font-size: clamp(14px, 2.2vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .hero-holiday-title span {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 13px; font-weight: 300;
+      letter-spacing: 2px;
+      opacity: 0.92;
+      margin-left: 6px;
+    }
+    .hero-holiday-dates {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .hero-holiday-dates .row { white-space: nowrap; }
+    .hero-holiday-dates strong { font-weight: 700; }
+    .hero-holiday-tip {
+      font-size: 12px; font-weight: 300;
+      margin-top: 6px;
+      opacity: 0.92;
+    }
     @media (max-width: 600px) {
-      .holiday-dates { padding: 14px 16px; font-size: 13px; }
-      .holiday-dates .row { white-space: normal; }
+      .hero-holiday { padding: 10px 12px 11px; margin-bottom: 18px; }
+      .hero-holiday-title span { display: block; margin-left: 0; margin-top: 2px; }
+      .hero-holiday-dates { padding: 6px 10px; font-size: 12px; }
+      .hero-holiday-dates .row { white-space: normal; }
+      .hero-holiday-tip { font-size: 11px; }
     }
   </style>
 </head>
@@ -606,6 +584,15 @@
     <h1 class="hero-title hero-fadein">Harbin Kitchen</h1>
     <p class="hero-title-cn hero-fadein">东 北 小 炒</p>
     <p class="hero-desc hero-fadein">Traditionel kinesisk comfort food – ægte smag fra Harbin, serveret med nordisk varme</p>
+    <!-- Holiday Notice: 圣诞/新年营业安排（12月—1月1日自动显示，其余时间隐藏；放在首屏内，无需下滑即可看到） -->
+    <div class="hero-holiday hero-fadein" id="holiday-notice">
+      <div class="hero-holiday-title">🎊 Ferieåbningstider · Jule &amp; Nytår <span>圣诞与新年营业通知</span></div>
+      <div class="hero-holiday-dates">
+        <div class="row">🇩🇰 <strong>Lukket:</strong> 24. og 25. december &nbsp;·&nbsp; <strong>Åbent som normalt:</strong> 31. december og 1. januar</div>
+        <div class="row">🇨🇳 <strong>休息:</strong> 12月24日、25日 &nbsp;·&nbsp; <strong>正常营业:</strong> 12月31日、1月1日</div>
+      </div>
+      <div class="hero-holiday-tip">Planlægger du at spise ude i julen? Book bord eller bestil take away i god tid. · 假期想来用餐？欢迎提前订桌或订餐！</div>
+    </div>
     <div class="hero-actions hero-fadein">
       <a href="https://order.harbinkitchen.dk/?type=takeaway" class="btn-white">Bestil Take Away</a>
       <a href="https://order.harbinkitchen.dk/book-bord.html" class="btn-warm">Book Bord 🍽️</a>
@@ -613,23 +600,6 @@
     </div>
   </div>
   <div class="scroll-line"></div>
-</section>
-
-<!-- Holiday Notice: 圣诞/新年营业安排（12月—1月1日自动显示，其余时间隐藏） -->
-<section class="holiday-notice" id="holiday-notice">
-  <div class="holiday-icon">🎊</div>
-  <h2 class="holiday-title">Ferieåbningstider · Jule &amp; Nytår</h2>
-  <p class="holiday-title-cn">圣 诞 与 新 年 营 业 通 知</p>
-  <div class="holiday-dates">
-    <div class="row">🇩🇰 <strong>Lukket:</strong> 24. og 25. december &nbsp;·&nbsp; <strong>Åbent som normalt:</strong> 31. december og 1. januar</div>
-    <div class="row">🇨🇳 <strong>休息:</strong> 12月24日、25日 &nbsp;·&nbsp; <strong>正常营业:</strong> 12月31日、1月1日</div>
-  </div>
-  <p class="holiday-text">Planlægger du at spise ude i julen? Vi glæder os til at byde dig velkommen — book bord eller bestil take away i god tid.</p>
-  <p class="holiday-text-cn">假期想来用餐？欢迎提前订桌或订餐，我们期待为您服务！</p>
-  <div class="holiday-actions">
-    <a href="https://order.harbinkitchen.dk/book-bord.html" class="holiday-btn">📅 Book Bord · 订桌</a>
-    <a href="https://order.harbinkitchen.dk/?type=takeaway" class="holiday-btn holiday-btn-outline">🥡 Bestil Take Away · 订餐</a>
-  </div>
 </section>
 
 <!-- Welcome -->
